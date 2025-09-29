@@ -1,24 +1,39 @@
-import logo from './logo.svg';
-import './App.css';
+
+import { Route, Routes } from 'react-router-dom';
+import { AboutUs } from './AboutUs';
+
+import { Button } from './Button';
+import { ContactUs } from './ContactUs';
+import Header from './Header';
+import { Home } from './Home';
+
+import { Login } from './Login';
+import { Student } from './Student';
+import { Address } from './Address';
+import Uncontrolled from './Unconteolled';
 
 function App() {
+  let name="vishal"
+  function helloChild(){
+    alert("hello i am parent and my child is caaling this function")
+  }
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+  <>
+  <Header/>
+  <Uncontrolled/>
+   <Routes>
+
+    <Route path='/home' element={<Home/>}/>
+     <Route path='/aboutus' element={<AboutUs/>}/>
+      <Route path='/contactus' element={<ContactUs/>}>
+             <Route path='address' element={Address}/>
+      </Route>
+   </Routes>
+  {/* <Login/>
+  <Student name={name} age={23} handleParent={helloChild}/>
+    <Student name="lalit" age={23}/> */}
+ 
+  </>
   );
 }
 
