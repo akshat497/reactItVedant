@@ -1,7 +1,29 @@
-import React from 'react'
+// AboutUs.js
+import React, { useEffect, useState } from "react";
 
-export const AboutUs = () => {
-  return (
-    <div>AboutUs</div>
-  )
+export function AboutUs() {
+  const [first, setfirst] = useState([])
+   const [names, setnames] = useState([])
+  
+  // Intentionally throw an error
+  // throw new Error("Oops! AboutUs component crashed!");
+  function addInLocalStorage(){
+    
+    let names=JSON.parse(localStorage.getItem("name"))||[];
+     
+      names.push(first)
+     
+    localStorage.setItem("name",JSON.stringify(names))
+    
+  }
+  // const nameFromLocal=localStorage.getItem("name")
+ 
+  return(<>
+{/* <div>Name:{namefromLocal}</div> */}
+    <input type="text" value={first} onChange={(e)=>{setfirst(e.target.value)}}/>
+    <button onClick={addInLocalStorage}>Save in locals storage</button>
+  </>)
+
+  // Normal return (won’t be reached)
+  // return <div>About Us Page</div>;
 }
