@@ -9,6 +9,8 @@ import { Student } from './Student';
 import { Address } from './Address';
 import Uncontrolled from './Unconteolled';
 import { ErrorBoundary } from 'react-error-boundary';
+import { ProtectedRoute } from './ProtectedRoute';
+import ErrorComponent from './ErrorComponent';
 
 // Fallback UI when error occurs
 function ErrorFallback({ error, resetErrorBoundary }) {
@@ -38,7 +40,8 @@ function App() {
         <Header />
         <Uncontrolled />
         <Routes>
-          <Route path='/home' element={<Home />} />
+        <Route path='/error' element={<ErrorComponent/>}/>
+          <Route path='/home' element={<ProtectedRoute component={<Home />}/>} />
           <Route path='/aboutus' element={<AboutUs />} />
           <Route path='/contactus' element={<ContactUs />}>
             <Route path='address' element={<Address />} />

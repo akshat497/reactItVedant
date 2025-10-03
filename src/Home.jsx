@@ -1,6 +1,7 @@
 import React, { useContext, useEffect } from 'react'
 import { NewContext } from './context/NewContextStates';
 import  axios from "axios"
+import { login } from './Services';
 
 
 
@@ -24,6 +25,7 @@ try {
   
 }
 }
+
 useEffect(()=>{fetchData()},[])
  console.log(data)
   return (
@@ -31,7 +33,9 @@ useEffect(()=>{fetchData()},[])
       {
         loading?"Loading......."
         :
-        <div>{data.map((item)=>{
+        <div>
+        
+        {data.map((item)=>{
 
           return(<>
           <div>{item.email}</div>

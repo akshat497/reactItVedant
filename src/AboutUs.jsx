@@ -10,12 +10,24 @@ export function AboutUs() {
   function addInLocalStorage(){
     
     let names=JSON.parse(localStorage.getItem("name"))||[];
-     
-      names.push(first)
-     
+      names.push(first) 
     localStorage.setItem("name",JSON.stringify(names))
     
   }
+  function add(x,y){
+
+    return x+y
+
+  }
+
+  function HOF(x,y,fun){
+
+     return fun(x,y)
+
+  }
+console.log(HOF(3,4,add))
+
+
   // const nameFromLocal=localStorage.getItem("name")
  
   return(<>
